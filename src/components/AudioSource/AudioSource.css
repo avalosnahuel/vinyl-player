@@ -1,0 +1,186 @@
+.audio-source {
+  background: var(--bg-secondary);
+  border-radius: 24px;
+  padding: 32px 40px;
+  border: 1px solid var(--border-color);
+  transition: all var(--transition-medium);
+}
+
+.audio-source-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.source-options {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* File Drop Zone */
+.file-drop-zone {
+  flex: 1;
+  min-width: 180px;
+  max-width: 240px;
+  padding: 32px 24px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 16px;
+  background: transparent;
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.file-drop-zone:hover,
+.file-drop-zone.drag-over {
+  border-color: var(--text-secondary);
+  background: var(--bg-tertiary);
+}
+
+.file-drop-zone.drag-over {
+  border-style: solid;
+}
+
+.drop-icon {
+  width: 32px;
+  height: 32px;
+  margin-bottom: 12px;
+  fill: var(--text-tertiary);
+  transition: all var(--transition-fast);
+}
+
+.file-drop-zone:hover .drop-icon {
+  fill: var(--text-secondary);
+}
+
+.drop-text {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.drop-subtext {
+  font-size: 0.7rem;
+  color: var(--text-tertiary);
+}
+
+.file-input {
+  display: none;
+}
+
+/* URL Input */
+.url-input-section {
+  flex: 1;
+  min-width: 200px;
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.url-label {
+  font-size: 0.65rem;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.url-input-wrapper {
+  display: flex;
+  gap: 12px;
+}
+
+.url-input {
+  flex: 1;
+  padding: 14px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--input-bg);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  font-family: inherit;
+  transition: all var(--transition-fast);
+}
+
+.url-input:focus {
+  outline: none;
+  border-color: var(--text-secondary);
+}
+
+.url-input::placeholder {
+  color: var(--text-tertiary);
+}
+
+.load-btn {
+  padding: 14px 24px;
+  border: none;
+  border-radius: 12px;
+  background: var(--text-primary);
+  color: var(--bg-primary);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.load-btn:hover:not(:disabled) {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.load-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.load-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* Current Track Display */
+.current-track {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-color);
+  text-align: center;
+}
+
+.current-track-label {
+  font-size: 0.6rem;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+
+.current-track-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  color: var(--text-primary);
+  margin-top: 8px;
+  font-weight: 400;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .audio-source {
+    padding: 24px;
+  }
+
+  .source-options {
+    flex-direction: column;
+  }
+
+  .file-drop-zone,
+  .url-input-section {
+    max-width: 100%;
+  }
+}

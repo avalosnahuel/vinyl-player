@@ -1,0 +1,147 @@
+/* Playback Controls */
+.playback-controls {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.control-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--border-color);
+  background: var(--bg-primary);
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all var(--transition-fast);
+}
+
+.control-btn:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  transform: scale(1.05);
+}
+
+.control-btn:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.control-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.control-btn.play-btn {
+  width: 56px;
+  height: 56px;
+  background: var(--text-primary);
+  border-color: var(--text-primary);
+}
+
+.control-btn.play-btn:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.control-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: var(--text-primary);
+  transition: all var(--transition-fast);
+}
+
+.control-btn.play-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: var(--bg-primary);
+  margin-left: 2px;
+}
+
+/* Volume Control */
+.volume-control {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.volume-label {
+  font-size: 0.65rem;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  min-width: 48px;
+}
+
+.volume-knob-container {
+  position: relative;
+  width: 48px;
+  height: 48px;
+}
+
+.volume-knob {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  position: relative;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.volume-knob:hover {
+  border-color: var(--border-strong);
+}
+
+.volume-knob::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  transition: all var(--transition-medium);
+}
+
+.volume-indicator {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 10px;
+  background: var(--text-primary);
+  border-radius: 1px;
+}
+
+.volume-value {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  min-width: 36px;
+}
+
+/* Knob markers - minimal */
+.knob-markers {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.knob-marker {
+  position: absolute;
+  width: 1px;
+  height: 4px;
+  background: var(--text-tertiary);
+  top: 2px;
+  left: 50%;
+  transform-origin: 50% 22px;
+}

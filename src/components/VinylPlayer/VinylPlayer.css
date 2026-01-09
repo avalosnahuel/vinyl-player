@@ -1,0 +1,320 @@
+.vinyl-player {
+  background: var(--bg-secondary);
+  border-radius: 24px;
+  padding: 40px;
+  border: 1px solid var(--border-color);
+  transition: all var(--transition-medium);
+}
+
+.player-content {
+  display: flex;
+  gap: 48px;
+  align-items: center;
+}
+
+/* Turntable Area */
+.turntable-area {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.platter {
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  transition: all var(--transition-medium);
+}
+
+/* Vinyl Disc */
+.vinyl-disc {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: var(--vinyl-bg);
+  position: relative;
+  transition: all var(--transition-slow);
+}
+
+.vinyl-disc.spinning {
+  animation: spin 1.8s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Vinyl grooves - subtle concentric rings */
+.vinyl-disc::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle at center,
+    transparent 0px,
+    transparent 3px,
+    var(--vinyl-groove) 3px,
+    var(--vinyl-groove) 4px
+  );
+  opacity: 0.3;
+}
+
+/* Subtle light reflection */
+.vinyl-disc::after {
+  content: '';
+  position: absolute;
+  top: 8%;
+  left: 12%;
+  width: 25%;
+  height: 35%;
+  border-radius: 50%;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    transparent 60%
+  );
+  pointer-events: none;
+}
+
+/* Center label */
+.vinyl-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--bg-primary);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid var(--border-color);
+  transition: all var(--transition-medium);
+}
+
+.vinyl-label::after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-primary);
+}
+
+.label-brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 8px;
+  font-weight: 400;
+  color: var(--text-primary);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.label-track {
+  display: none;
+}
+
+/* Tonearm / Needle */
+.tonearm {
+  position: absolute;
+  top: 10px;
+  right: -30px;
+  width: 140px;
+  height: 16px;
+  transform-origin: 120px 8px;
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 10;
+  transform: rotate(-35deg);
+}
+
+.tonearm.playing {
+  transform: rotate(0deg);
+}
+
+.tonearm-base {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  transition: all var(--transition-medium);
+}
+
+.tonearm-arm {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 100px;
+  height: 3px;
+  background: var(--text-primary);
+  border-radius: 2px;
+  opacity: 0.8;
+  transition: all var(--transition-medium);
+}
+
+.tonearm-head {
+  position: absolute;
+  left: -18px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 22px;
+  height: 10px;
+  background: var(--text-primary);
+  border-radius: 2px;
+  opacity: 0.8;
+  transition: all var(--transition-medium);
+}
+
+.tonearm-needle {
+  position: absolute;
+  left: -6px;
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+  width: 10px;
+  height: 1px;
+  background: var(--text-secondary);
+}
+
+.tonearm-needle::after {
+  content: '';
+  position: absolute;
+  right: -1px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 3px;
+  background: var(--text-primary);
+  border-radius: 50%;
+}
+
+/* Controls panel */
+.controls-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  min-width: 0;
+}
+
+/* Power indicator - minimal */
+.power-indicator {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.power-led {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--border-strong);
+  transition: all var(--transition-medium);
+}
+
+.power-led.on {
+  background: var(--text-primary);
+  box-shadow: 0 0 8px var(--text-primary);
+}
+
+.power-label {
+  font-size: 0.65rem;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+
+/* Track info display */
+.track-display {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.track-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: 0.02em;
+}
+
+.track-time {
+  font-size: 0.7rem;
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.05em;
+}
+
+/* Progress bar */
+.progress-container {
+  width: 100%;
+  height: 2px;
+  background: var(--slider-track);
+  border-radius: 1px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all var(--transition-fast);
+}
+
+.progress-container:hover {
+  height: 4px;
+}
+
+.progress-bar {
+  height: 100%;
+  background: var(--slider-fill);
+  border-radius: 1px;
+  transition: width 0.1s linear;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .vinyl-player {
+    padding: 24px;
+  }
+
+  .player-content {
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .platter {
+    width: 200px;
+    height: 200px;
+  }
+
+  .vinyl-disc {
+    width: 170px;
+    height: 170px;
+  }
+
+  .vinyl-label {
+    width: 50px;
+    height: 50px;
+  }
+
+  .tonearm {
+    right: -20px;
+  }
+}
